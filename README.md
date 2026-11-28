@@ -108,10 +108,13 @@ Trivy breaks the build on any HIGH or CRITICAL vulnerability that already has a 
 ├── Dockerfile
 ├── compose.yaml
 ├── .dockerignore
+├── CHANGELOG.md
 ├── .gitignore
 ├── pytest.ini
 ├── requirements.txt         # runtime dependencies
 ├── requirements-dev.txt     # runtime + test dependencies
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── LICENSE
 └── README.md
 ```
