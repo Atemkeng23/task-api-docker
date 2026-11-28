@@ -39,6 +39,15 @@ jobs:
       - name: Build image
         run: docker build -t task-api:ci .
 
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: task-api:ci
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
       - name: Smoke test the container
         run: |
           docker run -d --name api -p 8000:8000 task-api:ci
