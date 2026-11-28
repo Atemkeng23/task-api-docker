@@ -19,7 +19,7 @@ This is the second step of my DevOps learning path. The first project, `task-api
 | CI: tests, image build, smoke test | Done |
 | Trivy vulnerability scan in CI | Done |
 | Image published to GitHub Container Registry | Done |
-| Dependabot (pip, GitHub Actions, Docker) | To do |
+| Dependabot (pip, GitHub Actions, Docker) | Done |
 | Deployment to a cluster | Planned (later project) |
 
 ## Quick start
@@ -91,6 +91,7 @@ Trivy breaks the build on any HIGH or CRITICAL vulnerability that already has a 
 - The workflow starts with read-only permissions. Only the publish job gets `packages: write`.
 - Logging in to the registry uses the short-lived `GITHUB_TOKEN`, so no secret is stored in the repository.
 - The Trivy action is pinned to a full commit SHA, not a tag. Its version tags were hijacked in March 2026, and a tag can be moved while a commit SHA cannot.
+- Dependabot checks Python packages, GitHub Actions and the base image every week. Updating the base image is the long-term fix for vulnerabilities like the `libzstd1` one.
 
 ## Repository structure
 
@@ -103,8 +104,9 @@ Trivy breaks the build on any HIGH or CRITICAL vulnerability that already has a 
 │   ├── test_health.py
 │   └── test_tasks.py
 ├── .github/
-│   └── workflows/
-│       └── ci.yml           # test, docker, publish
+│   ├── workflows/
+│   │   └── ci.yml           # test, docker, publish
+│   └── dependabot.yml       # weekly pip, Actions and Docker updates
 ├── Dockerfile
 ├── compose.yaml
 ├── .dockerignore

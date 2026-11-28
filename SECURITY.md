@@ -18,3 +18,4 @@ I aim to acknowledge a report within 7 days.
 - Every image is scanned with Trivy in CI, and the build fails on fixable HIGH or CRITICAL vulnerabilities.
 - Third-party actions are pinned to a commit SHA when a tag cannot be trusted.
 - The workflow is read-only by default, and the registry login uses the short-lived `GITHUB_TOKEN`.
+- Dependencies, GitHub Actions and the base image are kept up to date automatically with Dependabot.
