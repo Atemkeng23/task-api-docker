@@ -1,6 +1,7 @@
 // Jenkins pipeline for the task API: same checks as the GitHub Actions workflow.
 // Jenkins runs in a container that uses the host's Docker daemon, so build containers
 // share the Jenkins volume with --volumes-from instead of mounting $WORKSPACE.
+// The code is checked out by the implicit "Declarative: Checkout SCM" stage.
 pipeline {
     agent any
 
@@ -17,12 +18,6 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Tests') {
             steps {
                 sh '''
