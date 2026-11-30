@@ -5,7 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
+- Prometheus metrics on `/metrics`: request count and latency per route, tasks created and tasks currently stored. Published as `ghcr.io/atemkeng23/task-api:0853770`.
 - Dependabot for pip, GitHub Actions and Docker.
 
 ## [1.0.0] - 2026-11-28
