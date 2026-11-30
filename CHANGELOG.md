@@ -8,8 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [1.1.0] - 2026-11-30
 
 ### Added
-- Prometheus metrics on `/metrics`: request count and latency per route, tasks created and tasks currently stored. Published as `ghcr.io/atemkeng23/task-api:0853770`.
+- `/metrics` endpoint exposing Prometheus metrics: request counter, latency histogram, task counter and gauge. Published as `ghcr.io/atemkeng23/task-api:0853770`.
+- `prometheus-client` dependency and tests covering the metrics endpoint.
 - Dependabot for pip, GitHub Actions and Docker.
+
+### Notes
+- Unknown URLs are grouped under `route="unmatched"` to keep metric label cardinality bounded.
 
 ## [1.0.0] - 2026-11-28
 
