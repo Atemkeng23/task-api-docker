@@ -21,6 +21,7 @@ This is the second step of my DevOps learning path. The first project, `task-api
 | Image published to GitHub Container Registry | Done |
 | Dependabot (pip, GitHub Actions, Docker) | Done |
 | Prometheus metrics on `/metrics` | Done |
+| Jenkins pipeline (`Jenkinsfile`) | Done |
 | Deployment to a cluster | Planned (later project) |
 
 ## Quick start
@@ -87,6 +88,22 @@ uvicorn app.main:app --reload
 
 Trivy breaks the build on any HIGH or CRITICAL vulnerability that already has a fix. On the first run it flagged a HIGH issue in `libzstd1` from the base image, which is why the Dockerfile now upgrades OS packages.
 
+## Jenkins pipeline
+
+The same checks also run in Jenkins, from the `Jenkinsfile` at the root of the repository. The Jenkins server itself is a local lab started with Docker Compose: [jenkins-docker-setup](https://github.com/Atemkeng23/jenkins-docker-setup).
+
+| Stage | What it does |
+|---|---|
+| Checkout | gets the code of the branch being built |
+| Tests | runs pytest in a `python:3.12-slim` container and publishes the JUnit report |
+| Build image | `docker build -t task-api:jenkins-<build number>` |
+| Scan with Trivy | `aquasec/trivy`, pinned, fails on fixable HIGH or CRITICAL vulnerabilities |
+| Smoke test | starts the container and waits for `/health`, then removes it |
+
+![Jenkins pipeline stages for build #2](docs/img/jenkins-pipeline-stages.png)
+
+Jenkins uses the host's Docker daemon through the mounted socket. A `-v "$WORKSPACE:..."` mount would point to a path that doesn't exist on the host, so the test container shares the Jenkins volume with `--volumes-from`, and the smoke test calls `/health` from inside the API container.
+
 ## Security notes
 
 - The container runs as a non-root user.
@@ -109,6 +126,8 @@ Trivy breaks the build on any HIGH or CRITICAL vulnerability that already has a 
 │   ├── workflows/
 │   │   └── ci.yml           # test, docker, publish
 │   └── dependabot.yml       # weekly pip, Actions and Docker updates
+├── docs/img/               # screenshots used in this README
+├── Jenkinsfile              # Jenkins pipeline: tests, build, Trivy, smoke test
 ├── Dockerfile
 ├── compose.yaml
 ├── .dockerignore
