@@ -1,7 +1,10 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
+from app.metrics import TASKS_CREATED, TASKS_CURRENT, setup_metrics
+
 app = FastAPI(title="Task API", version="1.0.0")
+setup_metrics(app)
 
 # In-memory storage for now. A database is added in a later project.
 _tasks: dict[int, dict] = {}
@@ -30,6 +33,8 @@ def create_task(task: TaskIn) -> dict:
     item = {"id": _next_id, "title": task.title.strip()}
     _tasks[_next_id] = item
     _next_id += 1
+    TASKS_CREATED.inc()
+    TASKS_CURRENT.set(len(_tasks))
     return item
 
 
@@ -38,3 +43,4 @@ def delete_task(task_id: int) -> None:
     if task_id not in _tasks:
         raise HTTPException(status_code=404, detail="task not found")
     del _tasks[task_id]
+    TASKS_CURRENT.set(len(_tasks))
