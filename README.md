@@ -20,6 +20,7 @@ This is the second step of my DevOps learning path. The first project, `task-api
 | Trivy vulnerability scan in CI | Done |
 | Image published to GitHub Container Registry | Done |
 | Dependabot (pip, GitHub Actions, Docker) | Done |
+| Prometheus metrics on `/metrics` | Done |
 | Deployment to a cluster | Planned (later project) |
 
 ## Quick start
@@ -46,6 +47,7 @@ The API answers on `http://127.0.0.1:8000`, with the Swagger UI on `/docs`. `doc
 | Method | Route | Description | Response |
 |---|---|---|---|
 | GET | `/health` | Check that the API is up | 200 |
+| GET | `/metrics` | Prometheus metrics: `http_requests_total`, `http_request_duration_seconds`, `tasks_created_total`, `tasks_current` | 200 |
 | GET | `/tasks` | List tasks | 200 |
 | POST | `/tasks` | Create a task (`{"title": "..."}`) | 201, or 422 if the title is empty |
 | DELETE | `/tasks/{id}` | Delete a task | 204, or 404 if it does not exist |
