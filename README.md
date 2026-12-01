@@ -94,13 +94,17 @@ The same checks also run in Jenkins, from the `Jenkinsfile` at the root of the r
 
 | Stage | What it does |
 |---|---|
-| Checkout | gets the code of the branch being built |
+| Declarative: Checkout SCM | Jenkins checks out the commit being built (no separate checkout stage) |
 | Tests | runs pytest in a `python:3.12-slim` container and publishes the JUnit report |
 | Build image | `docker build -t task-api:jenkins-<build number>` |
 | Scan with Trivy | `aquasec/trivy`, pinned, fails on fixable HIGH or CRITICAL vulnerabilities |
 | Smoke test | starts the container and waits for `/health`, then removes it |
 
 ![Jenkins pipeline stages for build #2](docs/img/jenkins-pipeline-stages.png)
+
+**Failure test.** To prove that Jenkins blocks a bad change, a commit broke `test_health` on purpose (build #4 turned red at the Tests stage: `assert {'status': 'ok'} == {'status': 'broken'}`, and every later stage was skipped, so no image was built). Its revert made build #5 green again:
+
+![Jenkins builds 3 to 5: green, red, green](docs/img/jenkins-failure-test.png)
 
 Jenkins uses the host's Docker daemon through the mounted socket. A `-v "$WORKSPACE:..."` mount would point to a path that doesn't exist on the host, so the test container shares the Jenkins volume with `--volumes-from`, and the smoke test calls `/health` from inside the API container.
 
